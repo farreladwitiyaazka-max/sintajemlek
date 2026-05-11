@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Untuk Sintuyyy 💖</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9ecf,#ffc2e2,#ffdff5);
+    }
+
+    .container{
+      width:90%;
+      max-width:800px;
+      padding:40px;
+      border-radius:30px;
+      text-align:center;
+      color:white;
+      backdrop-filter:blur(15px);
+      background:rgba(255,255,255,0.15);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      position:relative;
+      overflow:hidden;
+      animation:fade 1s ease;
+    }
+
+    h1{
+      font-size:55px;
+      margin-bottom:15px;
+      animation:float 2s infinite ease-in-out;
+    }
+
+    h2{
+      font-size:35px;
+      margin-bottom:20px;
+    }
+
+    p{
+      font-size:18px;
+      margin-bottom:25px;
+    }
+
+    button{
+      padding:15px 35px;
+      border:none;
+      border-radius:50px;
+      margin:10px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      background:white;
+      color:#ff4da6;
+    }
+
+    button:hover{
+      transform:scale(1.1);
+      background:#ff4da6;
+      color:white;
+      box-shadow:0 0 20px #ff4da6;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    /* GAME 1 */
+    .game-board{
+      display:grid;
+      grid-template-columns:repeat(4,90px);
+      gap:15px;
+      justify-content:center;
+      margin-top:20px;
+    }
+
+    .card{
+      width:90px;
+      height:90px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.25);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:35px;
+      cursor:pointer;
+      transition:0.3s;
+      user-select:none;
+    }
+
+    .card:hover{
+      transform:scale(1.08);
+      background:white;
+      color:#ff4da6;
+    }
+
+    /* INPUT GAME 2 */
+    input{
+      padding:15px;
+      width:220px;
+      border:none;
+      border-radius:20px;
+      outline:none;
+      font-size:18px;
+      text-align:center;
+      margin-top:10px;
+    }
+
+    /* LOVE */
+    .heart{
+      position:absolute;
+      color:white;
+      pointer-events:none;
+      animation:fall linear infinite;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @keyframes fall{
+      from{
+        transform:translateY(-100px);
+        opacity:1;
+      }
+      to{
+        transform:translateY(110vh);
+        opacity:0;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HALAMAN AWAL -->
+  <div id="startPage">
+
+    <h1>Hiii Sintuyyy 💖</h1>
+
+    <p>
+      kamu orang garut pertama yang cobain ini 🤭<br>
+      Siap jadi Orang Garut Hebat? 😍
+    </p>
+
+    <button onclick="startGame()">
+      Mulai Game
+    </button>
+
+  </div>
+
+  <!-- GAME 1 -->
+  <div id="gamePage" class="hidden">
+
+    <h2>Memory Game Medium 🧠</h2>
+
+    <p>
+      Cocokkan semua emoji yang sama ✨
+    </p>
+
+    <div class="game-board" id="board"></div>
+
+  </div>
+
+  <!-- HALAMAN TRANSISI -->
+  <div id="hebatPage" class="hidden">
+
+    <h1>Hebat Orang Garut 😍</h1>
+
+    <p>
+      Kamu berhasil menyelesaikan game pertama ✨
+    </p>
+
+    <button onclick="startGame2()">
+      LANJUT 💖
+    </button>
+
+  </div>
+
+  <!-- GAME 2 -->
+  <div id="game2Page" class="hidden">
+
+    <h2>Game Kedua 🎯</h2>
+
+    <p>
+      Tebak angka rahasia dari 1 - 10 🤭<br>
+      Kesempatan cuma 3 kali yaa ✨
+    </p>
+
+    <input 
+      type="number"
+      id="guessInput"
+      min="1"
+      max="10"
+      placeholder="Masukkan angka..."
+    >
+
+    <br>
+
+    <button onclick="checkGuess()">
+      TEBAK 💖
+    </button>
+
+    <p id="guessText"></p>
+
+  </div>
+
+  <!-- PILIHAN -->
+  <div id="choicePage" class="hidden">
+
+    <h1>Orang Garut Hebat 😍</h1>
+
+    <p>
+      TERIMA HADIAH ATAU TIDAK ?
+    </p>
+
+    <button onclick="acceptGift()">
+      TERIMA 💖
+    </button>
+
+    <button onclick="rejectGift()">
+      TIDAK 😆
+    </button>
+
+  </div>
+
+  <!-- JIKA TIDAK -->
+  <div id="rejectPage" class="hidden">
+
+    <h2>Yah jangan gitu atuh 😭</h2>
+
+    <p>
+      Terima atuh bos 😔
+    </p>
+
+    <button onclick="acceptGift()">
+      TERIMA ATUH BOS 💖
+    </button>
+
+  </div>
+
+  <!-- UCAPAN FINAL -->
+  <div id="finalPage" class="hidden">
+
+    <h1>💖 YEAYYY 💖</h1>
+
+    <p style="font-size:24px;">
+      makasih ya bos udah mau temenan sama orang ganteng,jangan kapok temenan sama orang senonchalant gw 😎✨
+    </p>
+
+    <button onclick="location.reload()">
+      Main Lagi
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+  // =========================
+  // GAME 1 MEMORY
+  // =========================
+
+  const emojis = [
+    "💖","😆","😍","🥰",
+    "💖","😆","😍","🥰",
+    "🌸","🎀","🌸","🎀",
+    "✨","🍭","✨","🍭"
+  ];
+
+  let shuffled = [...emojis]
+  .sort(() => Math.random() - 0.5);
+
+  let firstCard = null;
+  let secondCard = null;
+  let lockBoard = false;
+  let matched = 0;
+
+  const board =
+  document.getElementById("board");
+
+  function startGame(){
+
+    document.getElementById("startPage")
+    .classList.add("hidden");
+
+    document.getElementById("gamePage")
+    .classList.remove("hidden");
+
+    board.innerHTML = "";
+
+    shuffled.forEach(emoji => {
+
+      const card =
+      document.createElement("div");
+
+      card.classList.add("card");
+
+      card.dataset.emoji = emoji;
+
+      card.innerHTML = "?";
+
+      card.addEventListener("click", flipCard);
+
+      board.appendChild(card);
+
+    });
+
+  }
+
+  function flipCard(){
+
+    if(lockBoard) return;
+
+    if(this === firstCard) return;
+
+    if(this.innerHTML !== "?") return;
+
+    this.innerHTML = this.dataset.emoji;
+
+    if(!firstCard){
+
+      firstCard = this;
+      return;
+
+    }
+
+    secondCard = this;
+
+    if(firstCard.dataset.emoji
+      === secondCard.dataset.emoji){
+
+      matched++;
+
+      firstCard = null;
+      secondCard = null;
+
+      if(matched === 8){
+
+        setTimeout(() => {
+
+          document.getElementById("gamePage")
+          .classList.add("hidden");
+
+          document.getElementById("hebatPage")
+          .classList.remove("hidden");
+
+        },800);
+
+      }
+
+    }else{
+
+      lockBoard = true;
+
+      setTimeout(() => {
+
+        firstCard.innerHTML = "?";
+        secondCard.innerHTML = "?";
+
+        firstCard = null;
+        secondCard = null;
+
+        lockBoard = false;
+
+      },800);
+
+    }
+
+  }
+
+  // =========================
+  // GAME 2 TEBAK ANGKA
+  // =========================
+
+  let randomNumber =
+  Math.floor(Math.random() * 10) + 1;
+
+  let attempts = 3;
+
+  function startGame2(){
+
+    document.getElementById("hebatPage")
+    .classList.add("hidden");
+
+    document.getElementById("game2Page")
+    .classList.remove("hidden");
+
+  }
+
+  function checkGuess(){
+
+    let userGuess =
+    parseInt(document.getElementById("guessInput").value);
+
+    const text =
+    document.getElementById("guessText");
+
+    if(!userGuess){
+
+      text.innerHTML =
+      "Masukkan angka dulu dong 😆";
+
+      return;
+
+    }
+
+    attempts--;
+
+    if(userGuess === randomNumber){
+
+      text.innerHTML =
+      "YEAYYY bener 😍";
+
+      setTimeout(() => {
+
+        document.getElementById("game2Page")
+        .classList.add("hidden");
+
+        document.getElementById("choicePage")
+        .classList.remove("hidden");
+
+      },1000);
+
+    }else if(attempts > 0){
+
+      if(userGuess < randomNumber){
+
+        text.innerHTML =
+        "Kurang besar 😭 | Sisa nyawa : "
+        + attempts;
+
+      }else{
+
+        text.innerHTML =
+        "Kegedean 😆 | Sisa nyawa : "
+        + attempts;
+
+      }
+
+    }else{
+
+      text.innerHTML =
+      "Yah kalah 😭 angka rahasianya "
+      + randomNumber;
+
+      setTimeout(() => {
+
+        attempts = 3;
+
+        randomNumber =
+        Math.floor(Math.random() * 10) + 1;
+
+        document.getElementById("guessInput").value =
+        "";
+
+        text.innerHTML =
+        "Coba lagi yaa 🤭";
+
+      },2000);
+
+    }
+
+  }
+
+  // =========================
+  // PILIHAN HADIAH
+  // =========================
+
+  function acceptGift(){
+
+    document.getElementById("choicePage")
+    .classList.add("hidden");
+
+    document.getElementById("rejectPage")
+    .classList.add("hidden");
+
+    document.getElementById("finalPage")
+    .classList.remove("hidden");
+
+    createLoveRain();
+
+  }
+
+  function rejectGift(){
+
+    document.getElementById("choicePage")
+    .classList.add("hidden");
+
+    document.getElementById("rejectPage")
+    .classList.remove("hidden");
+
+  }
+
+  // =========================
+  // LOVE ANIMATION
+  // =========================
+
+  let rainStarted = false;
+
+  function createLoveRain(){
+
+    if(rainStarted) return;
+
+    rainStarted = true;
+
+    setInterval(() => {
+
+      const heart =
+      document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML = "💖";
+
+      heart.style.left =
+      Math.random() * window.innerWidth + "px";
+
+      heart.style.fontSize =
+      (Math.random()*25 + 15) + "px";
+
+      heart.style.animationDuration =
+      (Math.random()*3 + 2) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      },5000);
+
+    },200);
+
+  }
+
+</script>
+
+</body>
+</html>
